@@ -11,7 +11,7 @@ export async function userAuthMiddleware(req, res, next) {
   const token = authHeader.split(" ")[1];
 
   if (!token) {
-    return res.status(400).json({
+    return res.status(401).json({
       message: "Unauthorised Access",
     });
   }
@@ -23,7 +23,7 @@ export async function userAuthMiddleware(req, res, next) {
     req.user = user;
     next();
   } catch (err) {
-    return res.status(403).json({
+    return res.status(401).json({
       message: "Invalid Token",
     });
   }
@@ -32,7 +32,7 @@ export async function userAuthMiddleware(req, res, next) {
 export const verifyRole = (req, res, next) => {
   const userRole = req.user?.role;
   if (userRole !== "admin") {
-    return res.status(403).json({ message: "Access Denied" });
+    return res.status(401).json({ message: "Access Denied" });
   }
   next();
 };
